@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Carta para Maria Paz</title>
+  <style>
+    /* Reset */
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%}
+    body{
+      font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      background: linear-gradient(180deg,#fff7ea 0%, #fffceb 50%, #fffefc 100%);
+      overflow:hidden;
+      display:flex;align-items:center;justify-content:center;
+    }
+
+    /* Animated sunflower background */
+    .sun-bg{
+      position:fixed; inset:0; z-index:0; pointer-events:none; overflow:hidden;
+      background: radial-gradient(circle at 20% 10%, rgba(255,245,200,0.6), transparent 6%),
+                  radial-gradient(circle at 80% 80%, rgba(255,245,200,0.6), transparent 6%);
+    }
+    .sunflower{
+      position:absolute; width:140px; height:140px; transform-origin:center;
+      animation: float 10s linear infinite alternate;
+      will-change:transform,opacity;
+      opacity:.95;
+    }
+    .sunflower:nth-child(1){left:5%; top:15%; animation-duration:14s}
+    .sunflower:nth-child(2){left:20%; top:75%; animation-duration:11s}
+    .sunflower:nth-child(3){left:42%; top:5%; animation-duration:12s}
+    .sunflower:nth-child(4){left:66%; top:65%; animation-duration:9s}
+    .sunflower:nth-child(5){left:85%; top:22%; animation-duration:13s}
+
+    @keyframes float{
+      from{transform:translateY(0) rotate(0deg) scale(.95)}
+      to{transform:translateY(-30px) rotate(6deg) scale(1.03)}
+    }
+
+    /* Envelope card */
+    .stage{position:relative; z-index:2}
+    .envelope{
+      width:520px; max-width:92vw; height:340px; position:relative; margin:20px auto;
+      perspective:900px;
+    }
+
+    /* Back panel (inside) */
+    .back{
+      position:absolute; inset:0; border-radius:18px; background:linear-gradient(180deg,#fff,#fff9e6);
+      box-shadow:0 14px 40px rgba(0,0,0,.12); overflow:hidden; padding:32px;
+      display:flex;align-items:center;justify-content:center; text-align:center;
+    }
+
+    /* Front flap */
+    .flap{
+      position:absolute; left:0; right:0; top:0; height:60%; border-top-left-radius:18px; border-top-right-radius:18px;
+      background: linear-gradient(180deg,#ffd66b,#ffc84a); transform-origin:top center;
+      z-index:4; box-shadow:inset 0 -6px 18px rgba(0,0,0,.08);
+      transition: transform .9s cubic-bezier(.2,.9,.3,1.05);
+    }
+
+    .envelope.open .flap{transform:rotateX(-180deg)}
+
+    /* Bow and sunflower on flap */
+    .bow{position:absolute; left:50%; top:20px; transform:translateX(-50%); z-index:6; pointer-events:none}
+    .ribbon{display:flex;align-items:center;gap:8px}
+
+    /* Sunflower SVG scale */
+    .big-sun{width:92px;height:92px;filter:drop-shadow(0 6px 8px rgba(0,0,0,.14))}
+    .loops{width:68px;height:36px}
+
+    /* Message area inside envelope */
+    .message{
+      width:86%; height:80%; background:linear-gradient(180deg,#ffffff,#fffef7); border-radius:12px; padding:22px;
+      box-shadow:0 6px 18px rgba(0,0,0,.06); transform:translateY(10px);
+    }
+
+    .secret{position:absolute; right:22px; top:22px; font-size:13px; color:#6b6b6b}
+
+    /* Keypad */
+    .keypad{
+      position:absolute; left:50%; transform:translateX(-50%); bottom:-90px; width:340px; background:rgba(255,255,255,.9);
+      border-radius:12px; padding:12px; display:grid; grid-template-columns:repeat(3,1fr); gap:8px; z-index:5;
+      box-shadow:0 10px 30px rgba(0,0,0,.12);
+    }
+    .key{
+      background:linear-gradient(180deg,#fff,#fff8e6); border:1px solid rgba(0,0,0,.06); border-radius:10px; font-size:20px;
+      padding:18px 0; text-align:center; cursor:pointer; user-select:none; box-shadow:0 4px 10px rgba(0,0,0,.06);
+    }
+    .key:active{transform:translateY(2px)}
+
+    .pin-display{grid-column:1/-1; text-align:center; padding:8px; font-weight:600; letter-spacing:6px}
+    .clear{grid-column:1 span 2; background:#ffd6a6}
+    .ok{background:#ffe08a}
+
+    /* Sparkles when opening */
+    .sparkles{position:absolute; inset:0; pointer-events:none; z-index:7}
+    .sparkle{position:absolute; width:12px; height:12px; border-radius:50%; background:radial-gradient(circle at 30% 30%, #fff, rgba(255,255,255,0)); opacity:0; transform:scale(.2);
+      animation: sparkle 1s linear forwards;
+    }
+    @keyframes sparkle{
+      0%{opacity:1; transform:scale(.2) translateY(0) rotate(0deg)}
+      60%{opacity:1}
+      100%{opacity:0; transform:scale(1.6) translateY(-80px) rotate(60deg)}
+    }
+
+    /* Small responsive tweaks */
+    @media (max-width:520px){ .keypad{width:86%} .big-sun{width:72px;height:72px} }
+
+  </style>
+</head>
+<body>
+
+  <div class="sun-bg" aria-hidden="true">
+    <!-- Reusable sunflower SVGs positioned absolutely -->
+    <div class="sunflower"> <!-- 1 -->
+      <svg viewBox="0 0 200 200" class="sun-svg" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="g1"><stop offset="0%" stop-color="#fff7d1"/><stop offset="100%" stop-color="#ffd24a"/></radialGradient>
+        </defs>
+        <circle cx="100" cy="100" r="34" fill="#e08918" />
+        <!-- petals -->
+        <g fill="#ffd24a">
+          <g transform="translate(100,100)">
+            <!-- draw many petals -->
+            <g>
+              <path d="M0,-52 C14,-62 34,-62 40,-52 C46,-42 34,-12 14,-6 C-6,0 -46,2 -52,-12 C-58,-26 -14,-32 0,-52 Z"/>
+            </g>
+            <g transform="rotate(30)"><path d="M0,-52 C14,-62 34,-62 40,-52 C46,-42 34,-12 14,-6 C-6,0 -46,2 -52,-12 C-58,-26 -14,-32 0,-52 Z"/></g>
+            <g transform="rotate(60)"><path d="M0,-52 C14,-62 34,-62 40,-52 C46,-42 34,-12 14,-6 C-6,0 -46,2 -52,-12 C-58,-26 -14,-32 0,-52 Z"/></g>
+            <g transform="rotate(90)"><path d="M0,-52 C14,-62 34,-62 40,-52 C46,-42 34,-12 14,-6 C-6,0 -46,2 -52,-12 C-58,-26 -14,-32 0,-52 Z"/></g>
+            <g transform="rotate(120)"><path d="M0,-52 C14,-62 34,-62 40,-52 C46,-42 34,-12 14,-6 C-6,0 -46,2 -52,-12 C-58,-26 -14,-32 0,-52 Z"/></g>
+            <g transform="rotate(150)"><path d="M0,-52 C14,-62 34,-62 40,-52 C46,-42 34,-12 14,-6 C-6,0 -46,2 -52,-12 C-58,-26 -14,-32 0,-52 Z"/></g>
+            <g transform="rotate(180)"><path d="M0,-52 C14,-62 34,-62 40,-52 C46,-42 34,-12 14,-6 C-6,0 -46,2 -52,-12 C-58,-26 -14,-32 0,-52 Z"/></g>
+            <g transform="rotate(210)"><path d="M0,-52 C14,-62 34,-62 40,-52 C46,-42 34,-12 14,-6 C-6,0 -46,2 -52,-12 C-58,-26 -14,-32 0,-52 Z"/></g>
+            <g transform="rotate(240)"><path d="M0,-52 C14,-62 34,-62 40,-52 C46,-42 34,-12 14,-6 C-6,0 -46,2 -52,-12 C-58,-26 -14,-32 0,-52 Z"/></g>
+            <g transform="rotate(270)"><path d="M0,-52 C14,-62 34,-62 40,-52 C46,-42 34,-12 14,-6 C-6,0 -46,2 -52,-12 C-58,-26 -14,-32 0,-52 Z"/></g>
+            <g transform="rotate(300)"><path d="M0,-52 C14,-62 34,-62 40,-52 C46,-42 34,-12 14,-6 C-6,0 -46,2 -52,-12 C-58,-26 -14,-32 0,-52 Z"/></g>
+            <g transform="rotate(330)"><path d="M0,-52 C14,-62 34,-62 40,-52 C46,-42 34,-12 14,-6 C-6,0 -46,2 -52,-12 C-58,-26 -14,-32 0,-52 Z"/></g>
+          </g>
+        </g>
+        <circle cx="100" cy="100" r="28" fill="#5a340f" />
+      </svg>
+    </div>
+    <div class="sunflower"><!-- 2 -->
+      <!-- reuse same SVG -->
+      <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><circle cx="100" cy="100" r="34" fill="#e08918" /></svg>
+    </div>
+    <div class="sunflower"><!-- 3 -->
+      <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><circle cx="100" cy="100" r="34" fill="#e08918" /></svg>
+    </div>
+    <div class="sunflower"><!-- 4 -->
+      <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><circle cx="100" cy="100" r="34" fill="#e08918" /></svg>
+    </div>
+    <div class="sunflower"><!-- 5 -->
+      <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><circle cx="100" cy="100" r="34" fill="#e08918" /></svg>
+    </div>
+  </div>
+
+  <div class="stage">
+    <div class="envelope" id="envelope">
+
+      <div class="back" id="back">
+        <div class="message" id="message">
+          <div class="secret">Ingresa la contraseña para abrir</div>
+          <h2 style="margin-bottom:8px;color:#8b5a00">¡Sorpresa!</h2>
+          <p style="color:#6b6b6b">
+            Hoy 21 de septiembre las calles se llenan de flores amarillas y yo no puedo dártelas con mis manos, pero te entrego esta carta donde cada palabra florece por ti. La distancia no me impide amarte ni soñar con el día con que esas flores de delivery viajen conmigo y te los entrega al corazón.
+Y perdón por no estar contigo en los días especiales.
+¡Te Amo!, Wagner
+
+          </p>
+        </div>
+      </div>
+
+      <div class="flap" id="flap"></div>
+
+      <!-- Bow with large sunflower sits on the flap -->
+      <div class="bow" aria-hidden="true">
+        <div class="ribbon">
+          <svg class="big-sun" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="100" cy="100" r="36" fill="#e08918" />
+            <g fill="#ffd24a" transform="translate(100,100)">
+              <g><path d="M0,-52 C14,-62 34,-62 40,-52 C46,-42 34,-12 14,-6 C-6,0 -46,2 -52,-12 C-58,-26 -14,-32 0,-52 Z"/></g>
+              <g transform="rotate(45)"><path d="M0,-52 C14,-62 34,-62 40,-52 C46,-42 34,-12 14,-6 C-6,0 -46,2 -52,-12 C-58,-26 -14,-32 0,-52 Z"/></g>
+              <circle r="26" fill="#5a340f" />
+            </g>
+          </svg>
+          <svg class="loops" viewBox="0 0 200 100" xmlns="http://www.w3.org/2000/svg">
+            <path d="M20,50 C40,10 60,10 80,50 C100,90 120,90 140,50" fill="none" stroke="#ffb86b" stroke-width="14" stroke-linecap="round"/>
+            <path d="M160,50 C140,10 120,10 100,50 C80,90 60,90 40,50" fill="none" stroke="#ffb86b" stroke-width="14" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Sparkles container -->
+      <div class="sparkles" id="sparkles"></div>
+
+      <!-- Numeric keypad that must be clicked to enter password -->
+      <div class="keypad" id="keypad" aria-label="Teclado numérico">
+        <div class="pin-display" id="pin">● ● ● ●</div>
+        <div class="key">1</div>
+        <div class="key">2</div>
+        <div class="key">3</div>
+        <div class="key">4</div>
+        <div class="key">5</div>
+        <div class="key">6</div>
+        <div class="key">7</div>
+        <div class="key">8</div>
+        <div class="key">9</div>
+        <div class="clear key">Borrar</div>
+        <div class="key">0</div>
+        <div class="ok key">OK</div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    // Simple logic: password is 1234 (requested). User must click keypad to enter.
+    (function(){
+      const PASSWORD = '20250804';
+      let entry = '';
+      const pin = document.getElementById('pin');
+      const keys = Array.from(document.querySelectorAll('.key'));
+      const envelope = document.getElementById('envelope');
+      const sparkles = document.getElementById('sparkles');
+
+      function updatePin(){
+        const dots = entry.split('').map(()=>'●').join(' ');
+        pin.textContent = (dots + '    ').slice(0,7) || '● ● ● ●';
+      }
+
+      keys.forEach(k => k.addEventListener('click', e=>{
+        const v = k.textContent.trim();
+        if(v === 'Borrar') { entry = entry.slice(0,-1); updatePin(); return; }
+        if(v === 'OK') { attempt(); return; }
+        if(entry.length >= 6) return; // safety
+        if(/^[0-9]$/.test(v)) { entry += v; updatePin(); }
+      }))
+
+      function attempt(){
+        if(entry === PASSWORD){
+          openEnvelope();
+        } else {
+          shakeKeypad(); entry=''; updatePin();
+        }
+      }
+
+      function shakeKeypad(){
+        const kp = document.getElementById('keypad');
+        kp.style.transition='transform .15s';
+        kp.style.transform='translateX(-50%) translateY(-6px) rotate(-2deg)';
+        setTimeout(()=> kp.style.transform='translateX(-50%)',160);
+      }
+
+      function openEnvelope(){
+        envelope.classList.add('open');
+        createSparkles();
+        // reveal a short message inside (update DOM)
+        const inner = document.getElementById('message');
+        inner.innerHTML = `<h2 style="margin-bottom:8px;color:#8b5a00">¡Carta abierta!</h2>
+          <p style="color:#6b6b6b">
+            Hoy 21 de septiembre las calles se llenan de flores amarillas y yo no puedo dártelas con mis manos, pero te entrego esta carta donde cada palabra florece por ti. La distancia no me impide amarte ni soñar con el día con que esas flores de delivery viajen conmigo y te los entrega al corazón.
+Y perdón por no estar contigo en los días especiales.
+¡Te Amo!, María Paz
+
+            
+            
+            
+            🌻.</p>`;
+        // gently hide keypad
+        const kp = document.getElementById('keypad'); kp.style.opacity='0'; kp.style.pointerEvents='none';
+      }
+
+      function createSparkles(){
+        // create multiple sparkle nodes with varied positions
+        for(let i=0;i<16;i++){
+          const s = document.createElement('div'); s.className='sparkle';
+          s.style.left = Math.random()*60 + 20 + '%';
+          s.style.top = Math.random()*40 + 10 + '%';
+          s.style.animationDuration = (0.8 + Math.random()*0.9) + 's';
+          s.style.background = 'radial-gradient(circle at 30% 30%, #fff, rgba(255,255,255,0.9) 10%, rgba(255,230,120,1) 40%)';
+          sparkles.appendChild(s);
+          // remove after animation
+          (function(node){ setTimeout(()=> node.remove(), 1600); })(s);
+        }
+      }
+
+      // Accessibility: allow Enter on keypad OK via keyboard numbers
+      document.addEventListener('keydown', e=>{
+        if(e.key>= '0' && e.key <= '9'){
+          entry += e.key; updatePin(); }
+        if(e.key === 'Backspace') { entry = entry.slice(0,-1); updatePin(); }
+        if(e.key === 'Enter') attempt();
+      })
+
+      // initial pin display
+      updatePin();
+
+    })();
+  </script>
+
+  
+<iframe id="ytplayer" type="text/html" width="0" height="0"
+  src="https://www.youtube.com/watch?v=HpphFd_mzXE&list=RDHpphFd_mzXE&start_radio=1/embed/VIDEO_ID?autoplay=1&loop=1&playlist=VIDEO_ID&mute=1"
+  frameborder="0">
+
+
+</iframe>
+
+</body>
+</html>
